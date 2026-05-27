@@ -1,0 +1,190 @@
+---
+layout: base.njk
+title: Моторушка | Детейлинг автомобилей в Краснодаре.
+fullTitle: true
+description: "Детейлинг-студия в Краснодаре - оклейка виниловой и защитной пленкой, полировка, шумоизоляция и другие доработки для вашего автомобиля"
+appendPhone: true
+---
+
+<!-- HERO -->
+{% if pagedata.hero.slides | length %}
+<section class="hero" id="hero">
+  <div class="hero__slider" id="heroSlider">
+    {% for slide in pagedata.hero.slides %}
+    <div class="hero__slide {% if loop.first %}hero__slide--active{% endif %}"{% if loop.first %} style="--hero-bg: url('{{ slide.bg }}'){% if slide.bgMobile %}; --hero-bg-mobile: url('{{ slide.bgMobile }}'){% endif %}"{% else %} data-bg="{{ slide.bg }}"{% if slide.bgMobile %} data-bg-mobile="{{ slide.bgMobile }}"{% endif %}{% endif %}>
+      {% if slide.video or slide.videoMobile %}
+      <video class="hero__video-bg" autoplay muted loop playsinline preload="metadata">
+        {% if slide.videoMobile %}<source src="{{ slide.videoMobile }}" media="(max-width: 768px)" type="{{ slide.videoMobileType }}">{% endif %}
+        {% if slide.video %}<source src="{{ slide.video }}" media="(min-width: 769px)" type="{{ slide.videoType }}">{% endif %}
+      </video>
+      {% endif %}
+      <div class="hero__overlay"></div>
+      <button class="hero__cta-btn hero__cta-btn--mobile js-open-modal">Записаться</button>
+      <div class="hero__content">
+        <button class="hero__cta-btn hero__cta-btn--desktop js-open-modal">Записаться</button>
+        {% if loop.first %}<h1>{{ slide.title }}</h1>{% else %}<p class="hero__slide-title">{{ slide.title }}</p>{% endif %}
+        <p>{{ slide.subtitle }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="hero__controls">
+    <span class="hero__counter" id="heroCounter">1 / {{ pagedata.hero.slides | length }}</span>
+    <button class="hero__btn hero__btn--prev" id="heroPrev" aria-label="Назад">←</button>
+    <button class="hero__btn hero__btn--next" id="heroNext" aria-label="Вперёд">→</button>
+  </div>
+</section>
+{% endif %}
+
+<!-- STATS -->
+{% if pagedata.stats | length %}
+<section class="stats">
+  <div class="stats__inner">
+    {% for stat in pagedata.stats %}{% if stat.value and stat.label %}
+    <div class="stats__item">
+      <span class="stats__value">{{ stat.value }}</span>
+      <span class="stats__label">{{ stat.label }}</span>
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services__header">
+    <h2 class="section-title">Услуги</h2>
+    <p class="services__desc">Предлагаем вам широкий спектр по защите и уходу за вашим автомобилем</p>
+  </div>
+  <div class="services__grid">
+    {% for service in nav.services %}
+    <div class="service-card" data-slug="{{ service.directSlug }}" style="background-image: url('{{ pagedata.servicesMap[service.slug].img if pagedata.servicesMap[service.slug] else '' }}')">
+      <a href="/{{ service.directSlug }}" class="service-card__link" aria-label="{{ service.name }}"></a>
+      <div class="service-card__overlay"></div>
+      <span class="service-card__name">{{ service.name }}</span>
+      {% if service.subservices | length > 0 %}
+      <div class="service-card__hover">
+        <span class="service-card__hover-title">{{ service.name }}</span>
+        <ul class="service-card__subs">
+          {% for sub in service.subservices %}
+          <li><a href="/{{ sub.slug }}">{{ sub.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="cta-form">
+  <div class="cta-form__bg" style="--cta-bg-desk: url('{{ pagedata.worksHeroBg }}');{% if site.ctaBg %} --cta-bg-mob: url('{{ site.ctaBg }}');{% endif %}"></div>
+  <div class="cta-form__inner">
+    <div class="cta-form__content">
+      <div class="cta-form__text">
+        <div class="cta__title">Рассчитать стоимость</div>
+        <p>Оставьте свой номер телефона и наш менеджер свяжется с вами в ближайшее время</p>
+      </div>
+      <form class="cta-form__form" id="ctaForm">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="tel" name="phone" placeholder="Номер телефона" required>
+        <textarea name="comment" placeholder="Комментарий (необязательно)" rows="3"></textarea>
+        <label class="cta-form__checkbox">
+          <input type="checkbox" name="agree" required>
+          <span>Нажимая кнопку, Вы даёте <a href="/soglasie/" target="_blank">согласие на обработку персональных данных</a> и соглашаетесь с <a href="/privacy-policy/" target="_blank">Политикой конфиденциальности</a> *</span>
+        </label>
+        <button type="submit" class="btn btn--outline">Получить консультацию</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+{% if pagedata.reviews and pagedata.reviews.length %}
+<section class="reviews reviews--cards" id="reviews">
+  <div class="reviews__header">
+    <h2 class="section-title">Отзывы</h2>
+  </div>
+  <div class="reviews__slider-outer">
+    <button class="reviews__arrow" id="reviewsPrev" aria-label="Предыдущие">
+      <svg width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M9 1L1 9l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="reviews__overflow">
+      <div class="reviews__track" id="reviewsTrack">
+        {% for review in pagedata.reviews %}
+        <div class="review-card">
+          <div class="review-card__logo">
+            <span class="review-card__logo-y">Я</span><span class="review-card__logo-t">ндекс</span>
+          </div>
+          <div class="review-card__top">
+            <div class="review-card__avatar">{{ review.avatar }}</div>
+            <div>
+              <div class="review-card__name">{{ review.name }}</div>
+              <div class="review-card__stars">{% for i in range(0, review.rating) %}★{% endfor %}</div>
+            </div>
+          </div>
+          <p class="review-card__text">{{ review.text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <button class="reviews__arrow" id="reviewsNext" aria-label="Следующие">
+      <svg width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M1 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="reviews__dots" id="reviewsDots"></div>
+  {% if site.reviewsWidgetUrl %}
+  <div class="reviews__all-wrap">
+    <a href="{{ site.reviewsWidgetUrl | replace('maps-reviews-widget/', 'maps/org/') | replace('?comments', '/reviews/') }}" target="_blank" rel="noopener" class="btn btn--outline">Читать все отзывы</a>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+<!-- ADVANTAGES -->
+<section class="advantages">
+  <div class="advantages__inner">
+    <div class="advantages__header">
+      <h2 class="section-title">О нашей студии</h2>
+      {% if pagedata.advantagesDesc %}<p>{{ pagedata.advantagesDesc }}</p>{% endif %}
+    </div>
+    <div class="advantages__grid">
+      {% for adv in pagedata.advantages %}
+      <div class="advantage-card">
+        <div class="advantage-card__icon">
+          {% if adv.icon === "crown" %}
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 19h20M3 9l4 4 5-7 5 7 4-4v10H3V9z"/></svg>
+          {% elif adv.icon === "chart" %}
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          {% elif adv.icon === "diamond" %}
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20M6 3l4 6m4 0l4-6"/></svg>
+          {% elif adv.icon === "dollar" %}
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          {% elif adv.icon === "shield" %}
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          {% else %}
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          {% endif %}
+        </div>
+        <h3>{{ adv.title }}</h3>
+        <p>{{ adv.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="works__header">
+    <h2 class="section-title">Наши работы</h2>
+  </div>
+  <div class="works__grid">
+    {% for img in pagedata.works %}
+    <div class="works__item">
+      <img src="{{ img }}" alt="Работа детейлинг студии" loading="lazy" decoding="async">
+    </div>
+    {% endfor %}
+  </div>
+</section>

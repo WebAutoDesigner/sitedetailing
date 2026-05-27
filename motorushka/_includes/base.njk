@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  {% set pageTitle %}{% if fullTitle %}{{ title }}{% elif sub %}{{ sub.title | trim }} в {{ site.city }} | {{ site.name }}{% elif svc %}{{ svc.title | trim }} в {{ site.city }} | {{ site.name }}{% else %}{{ title }} | {{ site.name }}{% endif %}{% endset %}
+  {% set pageDesc %}{% if sub %}{{ sub.descShort }}{% if sub.minPrice %}. Цены от {{ sub.minPrice }}{% endif %}. Запись: {{ site.phone }}{% elif svc %}{{ svc.descShort }}. Запись: {{ site.phone }}{% elif description %}{% if appendPhone %}{% set phoneTail = '. Запись: ' + site.phone %}{{ description | truncate(160 - phoneTail.length, false, '') }}{{ phoneTail }}{% else %}{{ description }}{% endif %}{% else %}{{ site.tagline }}{% endif %}{% endset %}
+  {% set pageUrl %}{{ site.siteUrl }}{{ page.url }}{% endset %}
+  {% if ogImage %}
+    {% set pageImg %}{{ site.siteUrl }}{{ ogImage }}{% endset %}
+  {% elif sub and sub.img %}
+    {% set pageImg %}{{ site.siteUrl }}{{ sub.img }}{% endset %}
+  {% elif svc and svc.img %}
+    {% set pageImg %}{{ site.siteUrl }}{{ svc.img }}{% endset %}
+  {% else %}
+    {% if pagedata.hero and pagedata.hero.slides | length %}
+      {% set pageImg %}{{ site.siteUrl }}{{ pagedata.hero.slides[0].bg }}{% endset %}
+    {% else %}
+      {% set pageImg %}{{ site.siteUrl }}/images/hero-1.jpg{% endset %}
+    {% endif %}
+  {% endif %}
+
+  <meta name="yandex-verification" content="c03f4d84ead17f2c">
+  <meta name="google-site-verification" content="izbNXIbdJdmxPDObVEs8sxC5D8kyRIPkI8hrrbKcnOw">
+
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDesc | truncate(160) }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% if site.regionCode %}<meta name="geo.region" content="{{ site.regionCode }}">{% endif %}
+  {% if site.cityNominative %}<meta name="geo.placename" content="{{ site.cityNominative }}">{% endif %}
+  {% if site.siteUrl %}{% if svc and svc.isOnlySub %}<link rel="canonical" href="{{ site.siteUrl }}/{{ svc.onlySubSlug }}/">{% else %}<link rel="canonical" href="{{ pageUrl }}">{% endif %}{% endif %}
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDesc | truncate(160) }}">
+  <meta property="og:url" content="{{ pageUrl }}">
+  <meta property="og:image" content="{{ pageImg }}">
+  <meta property="og:image:secure_url" content="{{ pageImg }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="{{ pageTitle }}">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="{{ site.name }}">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  {% if pagedata.hero and pagedata.hero.slides | length %}
+  <link rel="preload" as="image" href="{{ pagedata.hero.slides[0].bg }}">
+  {% endif %}
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ pageTitle }}">
+  <meta name="twitter:description" content="{{ pageDesc | truncate(160) }}">
+  <meta name="twitter:image" content="{{ pageImg }}">
+
+  <link rel="stylesheet" href="/style.css?v={{ buildtime }}">
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109428045', 'ym');
+
+    ym(109428045, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/109428045" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+
+{% if not noHeader %}
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <div class="header__left">
+      <a href="/" class="header__logo" aria-label="{{ site.name }}"><img src="/images/logo.png" alt="{{ site.name }}" width="134" height="96"></a>
+      <span class="header__city">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        {{ site.address }}
+      </span>
+    </div>
+
+    <nav class="header__nav">
+      <!-- Услуги -->
+      <div class="nav-item nav-item--dropdown" data-dropdown="services">
+        <button class="nav-item__btn">Услуги <span class="nav-item__icon">+</span></button>
+        <div class="dropdown dropdown--services">
+          <div class="dropdown__inner">
+            <ul class="dropdown__services-list">
+              {% for service in nav.services %}
+              <li class="dropdown__service-item" data-service="{{ loop.index0 }}">
+                <span class="dropdown__service-name">{{ service.name }}</span>
+                <span class="dropdown__arrow">→</span>
+              </li>
+              {% endfor %}
+            </ul>
+            <div class="dropdown__subservices">
+              {% for service in nav.services %}
+              <ul class="dropdown__sub-list" data-sub="{{ loop.index0 }}">
+                {% for sub in service.subservices %}
+                <li><a href="/{{ sub.slug }}/">{{ sub.name }}</a></li>
+                {% endfor %}
+              </ul>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- О компании -->
+      <div class="nav-item nav-item--dropdown" data-dropdown="company">
+        <button class="nav-item__btn">О компании <span class="nav-item__icon">+</span></button>
+        <div class="dropdown dropdown--company">
+          <ul class="dropdown__list">
+            {% for item in nav.company %}
+            <li><a href="/{{ item.slug }}/">{{ item.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="header__right">
+      <div class="header__socials">
+        {% for s in site.socials %}
+        <a href="{{ s.url }}" class="header__social" target="_blank" rel="noopener" aria-label="{{ s.label }}">
+          {% if s.platform === 'vk' %}<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1.01-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.762-.491h1.744c.525 0 .643.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg>
+          {% elif s.platform === 'telegram' %}<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.67l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.978.889z"/></svg>
+          {% elif s.platform === 'instagram' %}<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          {% elif s.platform === 'youtube' %}<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          {% elif s.platform === 'tiktok' %}<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+          {% elif s.platform === 'whatsapp' %}<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          {% elif s.platform === 'max' %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#26262d" stroke="rgba(255,255,255,0.18)" stroke-width="1"/><path d="M12 5.5C8.96 5.5 6.5 7.96 6.5 11c0 1.44.54 2.75 1.43 3.74L7 18l3.5-1.5c.47.14.97.22 1.5.22 3.04 0 5.5-2.46 5.5-5.5S15.04 5.5 12 5.5zm0 2c.83 0 1.5.67 1.5 1.5S12.83 10.5 12 10.5 10.5 9.83 10.5 9 11.17 7.5 12 7.5zm0 7.5c-1.38 0-2.6-.56-3.5-1.46.07-.9.83-1.54 1.75-1.54h3.5c.92 0 1.68.64 1.75 1.54C14.6 14.44 13.38 15 12 15z" fill="#f0ede8"/></svg>
+          {% else %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          {% endif %}
+        </a>
+        {% endfor %}
+      </div>
+      <a href="{{ site.phoneHref }}" class="header__phone">{{ site.phone }}</a>
+      <button class="header__cta" id="openModal">Связаться с нами →</button>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+{% endif %}
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav__overlay" id="mobileNavOverlay"></div>
+  <nav class="mobile-nav__drawer">
+    <div class="mobile-nav__head">
+      <a href="/" class="mobile-nav__logo" aria-label="{{ site.name }}"><img src="/images/logo.png" alt="{{ site.name }}" width="118" height="84"></a>
+      <button class="mobile-nav__close" id="mobileNavClose">×</button>
+    </div>
+    <div class="mobile-nav__body">
+      <div class="mobile-nav__section">
+        <div class="mobile-nav__group-title">Услуги</div>
+        {% for service in nav.services %}
+        <a href="/{{ service.directSlug }}/" class="mobile-nav__link">{{ service.name }}</a>
+        {% endfor %}
+      </div>
+      <div class="mobile-nav__section">
+        <div class="mobile-nav__group-title">О компании</div>
+        {% for item in nav.company %}
+        <a href="/{{ item.slug }}/" class="mobile-nav__link">{{ item.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="mobile-nav__footer">
+      <div class="mobile-nav__contact-row">
+        <a href="{{ site.phoneHref }}" class="mobile-nav__phone">{{ site.phone }}</a>
+        {% if site.socials and site.socials.length %}
+        <div class="mobile-nav__socials">
+          {% for s in site.socials %}
+          <a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}">
+            {% if s.platform === 'vk' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1.01-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.762-.491h1.744c.525 0 .643.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg>
+            {% elif s.platform === 'telegram' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.67l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.978.889z"/></svg>
+            {% elif s.platform === 'instagram' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            {% elif s.platform === 'youtube' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+            {% elif s.platform === 'tiktok' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+            {% elif s.platform === 'whatsapp' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            {% elif s.platform === 'max' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#26262d" stroke="rgba(255,255,255,0.18)" stroke-width="1"/><path d="M12 5.5C8.96 5.5 6.5 7.96 6.5 11c0 1.44.54 2.75 1.43 3.74L7 18l3.5-1.5c.47.14.97.22 1.5.22 3.04 0 5.5-2.46 5.5-5.5S15.04 5.5 12 5.5zm0 2c.83 0 1.5.67 1.5 1.5S12.83 10.5 12 10.5 10.5 9.83 10.5 9 11.17 7.5 12 7.5zm0 7.5c-1.38 0-2.6-.56-3.5-1.46.07-.9.83-1.54 1.75-1.54h3.5c.92 0 1.68.64 1.75 1.54C14.6 14.44 13.38 15 12 15z" fill="#f0ede8"/></svg>
+            {% else %}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            {% endif %}
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      <button class="mobile-nav__cta js-open-modal">Связаться с нами →</button>
+    </div>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<main>
+  {{ content | safe }}
+</main>
+
+{% if not noFooter %}
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__col footer__col--brand">
+      <a href="/" class="footer__logo">{{ site.name }}</a>
+      <p>{{ site.tagline }}</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>О компании</h4>
+      <ul>
+        {% for item in nav.company %}
+        <li><a href="/{{ item.slug }}/">{{ item.name }}</a></li>
+        {% endfor %}
+        <li><a href="/soglasie/">Согласие на обработку персональных данных</a></li>
+        <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Услуги</h4>
+      <ul>
+        {% for service in nav.services %}
+        <li><a href="/{{ service.directSlug }}/">{{ service.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="footer__col footer__col--contacts">
+      <h4>Контакты</h4>
+      <ul>
+        <li><a href="{{ site.phoneHref }}">{{ site.phone }}</a></li>
+        {% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+        <li>{{ site.address }}</li>
+        <li>{{ site.workHours }}</li>
+        {% if site.workHoursShort %}<li>{{ site.workHoursShort }}</li>{% endif %}
+      </ul>
+      {% if site.socials and site.socials.length %}
+      <div class="footer__socials">
+        {% for s in site.socials %}
+        <a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}">
+          {% if s.platform === 'vk' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1.01-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.762-.491h1.744c.525 0 .643.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg>
+          {% elif s.platform === 'telegram' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.67l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.978.889z"/></svg>
+          {% elif s.platform === 'instagram' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          {% elif s.platform === 'youtube' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          {% elif s.platform === 'tiktok' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+          {% elif s.platform === 'whatsapp' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          {% elif s.platform === 'max' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#26262d" stroke="rgba(255,255,255,0.18)" stroke-width="1"/><path d="M12 5.5C8.96 5.5 6.5 7.96 6.5 11c0 1.44.54 2.75 1.43 3.74L7 18l3.5-1.5c.47.14.97.22 1.5.22 3.04 0 5.5-2.46 5.5-5.5S15.04 5.5 12 5.5zm0 2c.83 0 1.5.67 1.5 1.5S12.83 10.5 12 10.5 10.5 9.83 10.5 9 11.17 7.5 12 7.5zm0 7.5c-1.38 0-2.6-.56-3.5-1.46.07-.9.83-1.54 1.75-1.54h3.5c.92 0 1.68.64 1.75 1.54C14.6 14.44 13.38 15 12 15z" fill="#f0ede8"/></svg>
+          {% else %}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          {% endif %}
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© {{ year }} {{ site.name }}. Все права защищены.</span>
+  </div>
+</footer>
+{% endif %}
+
+<!-- MODAL FORM -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Заявка">
+  <div class="modal__overlay" id="modalOverlay"></div>
+  <div class="modal__box">
+    <button class="modal__close" id="closeModal" aria-label="Закрыть">×</button>
+    <div class="modal__title">Заявка на приём<br>автомобиля</div>
+    <p class="modal__sub">Заполните форму — наш менеджер свяжется с вами</p>
+    <form class="modal__form" id="modalForm" novalidate>
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <input type="tel" name="phone" placeholder="Номер телефона" required>
+      <textarea name="comment" placeholder="Комментарий (необязательно)" rows="3"></textarea>
+      <label class="modal__checkbox">
+        <input type="checkbox" name="agree" required>
+        <span>Нажимая кнопку, Вы даёте <a href="/soglasie/" target="_blank">согласие на обработку персональных данных</a> и соглашаетесь с <a href="/privacy-policy/" target="_blank">Политикой конфиденциальности</a> *</span>
+      </label>
+      <button type="submit" class="modal__submit">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner" id="cookieBanner" style="display:none">
+  <span>Мы используем cookies. <a href="/privacy-policy/">Политика конфиденциальности</a></span>
+  <button class="cookie-banner__accept" id="cookieAccept">Принять</button>
+</div>
+
+<script src="/script.js?v={{ buildtime }}"></script>
+
+<!-- Schema.org LocalBusiness -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "AutoBodyShop"],
+  "name": "{{ site.name }}",
+  "description": "{{ site.tagline }}",
+  "telephone": "{{ site.phone }}",
+  "url": "{{ site.siteUrl }}",
+  "image": "{{ pageImg }}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ site.address }}",
+    "addressLocality": "{{ site.cityNominative }}",
+    "addressCountry": "RU"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 45.026221,
+    "longitude": 39.118396
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "{{ site.cityNominative }}"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "19:00"
+    }
+  ]{% if site.socials and site.socials.length %},
+  "sameAs": [{% for s in site.socials %}{% if s.url %}{% if not loop.first %},{% endif %}"{{ s.url }}"{% endif %}{% endfor %}]{% endif %}{% if site.reviewsRating and site.reviewsCount %},
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "{{ site.reviewsRating }}",
+    "reviewCount": "{{ site.reviewsCount }}"
+  }{% endif %}
+}
+</script>
+</body>
+</html>

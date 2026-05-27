@@ -1,0 +1,220 @@
+---
+layout: base.njk
+pagination:
+  data: subservices_list
+  size: 1
+  alias: sub
+  addAllPagesToCollections: true
+permalink: /{{ sub.slug }}/
+bodyClass: page-subservice
+---
+
+<!-- HERO -->
+<section class="page-hero page-hero--full" style="--hero-bg: url('{{ sub.img }}'); --hero-bg-mobile: url('{{ sub.imgMobile }}')">
+  <div class="page-hero__overlay"></div>
+  <div class="page-hero__content">
+    <div class="breadcrumb">
+      <a href="/">Главная</a>
+      <span>/</span>
+      {% if sub.parent %}
+      <a href="/{{ sub.parent }}/">{{ sub.parentName }}</a>
+      <span>/</span>
+      {% endif %}
+      <span>{{ sub.title }}</span>
+    </div>
+    <h1>{{ sub.title | trim }}</h1>
+    <p>{{ sub.desc }}</p>
+    <a href="#price" class="btn btn--outline">Смотреть цены →</a>
+  </div>
+</section>
+
+<!-- PRICE TABLE -->
+<section class="price-section" id="price">
+  <div class="price-section__inner">
+    <h2 class="section-title">{{ sub.tableTitle }}</h2>
+    <p class="price-note">Конкретные цены зависят от автомобиля. Точную стоимость уточняйте у менеджера.</p>
+
+    <div class="price-table">
+      {% for row in sub.rows %}
+      <div class="price-row">
+        <span class="price-row__name">{{ row.name }}</span>
+        <span class="price-row__dots"></span>
+        <span class="price-row__price">{{ row.price }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="price-cta">
+      <button class="btn btn--outline js-open-modal">Записаться на услугу →</button>
+    </div>
+  </div>
+</section>
+
+<!-- DESCRIPTION -->
+{% if sub.descBlocks | length %}
+<section class="service-desc">
+  <div class="service-desc__inner">
+    {% for block in sub.descBlocks %}
+    <div class="service-desc__block">
+      <h2>{{ block.h2 }}</h2>
+      <p>{{ block.text }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- CONTACT FORM -->
+<section class="cta-form contacts-cta" id="contact-form">
+  <div class="cta-form__bg" style="--cta-bg-desk: url('{{ pagedata.worksHeroBg }}'); --cta-bg-mob: url('{{ site.ctaBg }}')"></div>
+  <div class="contacts-cta__inner">
+    <h2>Рассчитать стоимость</h2>
+    <p>Оставьте свой номер телефона и наш менеджер свяжется с вами в ближайшее время</p>
+    <form class="cta-form__form" data-service="{{ sub.title }}">
+      <input type="hidden" name="service" value="{{ sub.title }}">
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <input type="tel" name="phone" placeholder="Номер телефона" required>
+      <textarea name="comment" placeholder="Комментарий (необязательно)" rows="3"></textarea>
+      <label class="cta-form__checkbox">
+        <input type="checkbox" name="agree" required>
+        <span>Нажимая кнопку, Вы даёте <a href="/soglasie/" target="_blank">согласие на обработку персональных данных</a> и соглашаетесь с <a href="/privacy-policy/" target="_blank">Политикой конфиденциальности</a> *</span>
+      </label>
+      <button type="submit" class="btn btn--outline">Получить консультацию</button>
+    </form>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews reviews--cards">
+  <div class="reviews__header">
+    <h2 class="section-title">Отзывы</h2>
+  </div>
+  <div class="reviews__slider-outer">
+    <button class="reviews__arrow" id="reviewsPrev" aria-label="Предыдущие">
+      <svg width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M9 1L1 9l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="reviews__overflow">
+      <div class="reviews__track" id="reviewsTrack">
+        {% for review in pagedata.reviews %}
+        <div class="review-card">
+          <div class="review-card__logo">
+            <span class="review-card__logo-y">Я</span><span class="review-card__logo-t">ндекс</span>
+          </div>
+          <div class="review-card__top">
+            <div class="review-card__avatar">{{ review.avatar }}</div>
+            <div>
+              <div class="review-card__name">{{ review.name }}</div>
+              <div class="review-card__stars">{% for i in range(0, review.rating) %}★{% endfor %}</div>
+            </div>
+          </div>
+          <p class="review-card__text">{{ review.text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <button class="reviews__arrow" id="reviewsNext" aria-label="Следующие">
+      <svg width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M1 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="reviews__dots" id="reviewsDots"></div>
+  {% if site.reviewsWidgetUrl %}
+  <div class="reviews__all-wrap">
+    <a href="{{ site.reviewsWidgetUrl | replace('maps-reviews-widget/', 'maps/org/') | replace('?comments', '/reviews/') }}" target="_blank" rel="noopener" class="btn btn--outline">Читать все отзывы</a>
+  </div>
+  {% endif %}
+</section>
+
+<!-- FAQ -->
+{% if sub.faq | length %}
+<section class="faq-section">
+  <div class="faq-section__inner">
+    <h2 class="section-title">Ответы на вопросы</h2>
+    <div class="faq-list">
+      {% for item in sub.faq %}
+      <div class="faq-item">
+        <button class="faq-item__btn" aria-expanded="false">
+          <span class="faq-item__num">{% if loop.index < 10 %}0{{ loop.index }}{% else %}{{ loop.index }}{% endif %}</span>
+          <span class="faq-item__q">{{ item.q }}</span>
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <p>{{ item.a }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ALSO POPULAR -->
+<section class="also-popular">
+  <div class="also-popular__inner">
+    <h2 class="section-title">Популярные услуги</h2>
+    <div class="also-popular__grid">
+      {% set currentParent = sub.parent if sub.parent else sub.slug %}
+      {% for service in nav.services %}
+        {% if loop.index <= 5 and service.directSlug !== currentParent %}
+          <a href="/{{ service.directSlug }}/" class="also-popular__card">
+            <span class="also-popular__name">{{ service.name }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "{{ site.siteUrl }}/" }{% if sub.parent %},
+    { "@type": "ListItem", "position": 2, "name": "{{ sub.parentName }}", "item": "{{ site.siteUrl }}/{{ sub.parent }}/" },
+    { "@type": "ListItem", "position": 3, "name": "{{ sub.title }}", "item": "{{ site.siteUrl }}/{{ sub.slug }}/" }{% else %},
+    { "@type": "ListItem", "position": 2, "name": "{{ sub.title }}", "item": "{{ site.siteUrl }}/{{ sub.slug }}/" }{% endif %}
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "{{ sub.title }}",
+  "description": "{{ sub.descShort }}",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "{{ site.name }}",
+    "url": "{{ site.siteUrl }}"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "{{ site.cityNominative }}"
+  }{% if sub.minPrice %},
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "RUB",
+    "price": "{{ sub.minPrice }}"
+  }{% endif %}
+}
+</script>
+
+{% if sub.faq | length %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for item in sub.faq %}
+    {
+      "@type": "Question",
+      "name": "{{ item.q | replace('"', '\\"') }}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{{ item.a | replace('"', '\\"') }}"
+      }
+    }{% if not loop.last %},{% endif %}{% endfor %}
+  ]
+}
+</script>
+{% endif %}
